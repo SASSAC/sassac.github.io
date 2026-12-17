@@ -11,6 +11,9 @@ url: ""
 baseurl: ""
 github:
   username: SASSAC
+admin:
+  repository: SASSAC/sassac.github.io
+  branch: main
 social:
   name: 블로그 작성자
 

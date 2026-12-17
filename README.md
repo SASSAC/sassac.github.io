@@ -9,7 +9,7 @@
 | `index.html` | Chirpy의 홈 게시글 목록을 사용하는 진입점 |
 | `_config.yml` | 제목, 언어, 시간대, 주소, 게시글 기본값과 발행 제외 경로 |
 | `_posts/` | 공개할 Markdown 게시글 |
-| `_tabs/` | 사이드바의 카테고리, 태그, 아카이브, 소개 탭 |
+| `_tabs/` | 사이드바의 카테고리, 태그, 아카이브, 소개, 글 관리 탭 |
 | `_data/contact.yml` | 사이드바의 GitHub 프로필 및 피드 링크 |
 | `_data/authors.yml` | 게시글 기본 작성자와 선택적 프로필 링크 |
 | `_data/locales/ko-KR.yml` | 한국어 표시 문구 및 저작물 라이선스 설정 |
@@ -18,6 +18,7 @@
 | `assets/css/custom.css` | 공통 글꼴, 본문과 표 스타일 |
 | `assets/css/posts/`, `assets/js/posts/` | 게시글별 스타일, 스크립트 및 인터랙티브 예제 |
 | `assets/js/data/mathjax.js` | Chirpy MathJax 설정 오버라이드 |
+| `assets/css/admin.css`, `assets/js/admin/` | 웹 글 편집기, GitHub 저장소 연결, YAML 편집 |
 | `assets/mathjax-newcm-font/` | MathJax 수식 조판에 쓰는 브라우저용 New Computer Modern 글꼴 자산 |
 | `assets/img/posts/<글-슬러그>/` | 게시글별 이미지 및 캡션에 쓰는 원본 파일 |
 | `assets/lib/`, `.gitmodules` | 고정된 Chirpy 공식 정적 자산과 Git 서브모듈 설정 |
@@ -64,6 +65,15 @@ Windows의 HTMLProofer가 `libcurl`을 찾지 못하면 Git for Windows에 포�
 `기술 블로그`와 `블로그 작성자`는 임시값입니다. 기본 시간대는 `Asia/Seoul`, UI 언어는 `ko-KR`입니다. 연결된 GitHub 저장소는 `SASSAC/sassac.github.io`이고, 배포 주소는 Pages 설정에서 읽습니다. 라이선스를 표시할 때는 `_data/locales/ko-KR.yml`의 `copyright` 항목에 사용할 문구와 링크를 설정합니다.
 
 ## 게시글 작성
+
+### 웹에서 작성·수정·삭제
+
+1. 사이트 사이드바에서 **글 관리**를 엽니다. **토큰 만들기**를 따라 GitHub에서 fine-grained 개인 액세스 토큰을 발급합니다. 리소스 소유자는 `SASSAC`, 저장소는 `sassac.github.io`만 선택하고, 저장소 권한 **Contents**에 **Read and write**를 부여합니다. [GitHub 토큰 발급 문서](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token)
+2. 토큰 입력란에 발급한 값을 붙여 넣고 **연결**을 누릅니다. 토큰은 열린 탭의 메모리에만 보관하며 `api.github.com`으로 요청할 때 사용합니다. 탭을 새로고침하거나 연결을 해제하면 다시 입력해야 합니다.
+3. **새 글**로 제목, URL 이름, 게시일, 카테고리, 태그, Markdown 본문을 입력합니다. 카테고리와 태그는 한 줄에 하나씩 입력합니다. 이 글에 새 이름을 저장하면 해당 분류가 생성됩니다. 기존 글은 목록에서 선택해 수정하거나 **글 삭제**로 삭제합니다.
+4. **저장하고 배포**나 삭제는 저장소 기본 브랜치에 커밋을 만듭니다. GitHub Actions 빌드가 끝나면 공개 사이트에 반영됩니다. 삭제한 글은 Git 이전 커밋에서 복구할 수 있습니다. 다른 곳에서 먼저 수정된 파일은 최신 내용을 확인한 뒤 다시 편집합니다.
+
+### Markdown 파일로 작성
 
 `_posts/YYYY-MM-DD-제목.md`를 만듭니다. URL을 안정적으로 유지하려면 파일명에 영문 소문자, 숫자, 하이픈으로 된 슬러그를 사용합니다. 아래 YAML 블록 다음에 Markdown 본문을 작성합니다.
 
