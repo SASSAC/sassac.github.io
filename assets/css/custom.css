@@ -1,0 +1,23 @@
+#sidebar #avatar:not(:has(img)) {
+  display: none;
+}
+
+#sidebar .site-subtitle,
+main article .content > p,
+main article .content > ul,
+main article .content > ol {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+main article .content > p,
+main article .content > ul,
+main article .content > ol {
+  line-height: 1.75;
+}
+
+.content th.align-number,
+.content td.align-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

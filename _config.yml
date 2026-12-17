@@ -1,0 +1,86 @@
+theme: jekyll-theme-chirpy
+lang: ko-KR
+timezone: Asia/Seoul
+
+title: 기술 블로그
+tagline: 정보보안과 컴퓨터 과학 학습 기록
+description: 정보보안, 알고리즘, 프로그래밍을 공부하며 정리한 기술 노트입니다.
+
+# 로컬 미리보기 기본값. 배포용 값은 README의 배포 절차를 참고하세요.
+url: ""
+baseurl: ""
+github:
+  username: SASSAC
+social:
+  name: 블로그 작성자
+
+theme_mode:
+toc: true
+paginate: 10
+
+assets:
+  self_host:
+    enabled: true
+
+pwa:
+  enabled: false
+
+kramdown:
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    block:
+      line_numbers: true
+
+collections:
+  tabs:
+    output: true
+    sort_by: order
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      author: blog
+      toc: true
+      permalink: /posts/:title/
+  - scope:
+      path: ""
+      type: tabs
+    values:
+      layout: page
+      permalink: /:title/
+
+sass:
+  style: compressed
+
+compress_html:
+  clippings: all
+  comments: all
+  endings: all
+  ignore:
+    envs: [development]
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - assets/lib/README.md
+  - assets/lib/package.json
+  - assets/lib/update.sh
+  - bin
+  - docs
+  - labs
+  - vendor
+  - debug.log
+
+jekyll-archives:
+  enabled: [categories, tags]
+  layouts:
+    category: category
+    tag: tag
+  permalinks:
+    category: /categories/:name/
+    tag: /tags/:name/

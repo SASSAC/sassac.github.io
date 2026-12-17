@@ -1,0 +1,12 @@
+panel:
+  toc: 목차
+
+post:
+  written_by: 작성
+  read_time:
+    prompt: " 읽는 시간"
+
+copyright:
+  brief: null
+  license:
+    template: null

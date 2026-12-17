@@ -1,0 +1,6 @@
+- type: github
+  icon: fa-brands fa-github
+
+- type: rss
+  icon: fa-solid fa-rss
+  noblank: true

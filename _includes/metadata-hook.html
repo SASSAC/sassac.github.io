@@ -1,0 +1,23 @@
+<link rel="stylesheet" href="{{ '/assets/css/custom.css' | relative_url }}">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ '/feed.xml' | relative_url }}">
+
+{% if page.collection == 'posts' %}
+  {% assign post_css = site.static_files | where_exp: 'asset', "asset.path contains '/assets/css/posts/'" %}
+  {% assign post_js = site.static_files | where_exp: 'asset', "asset.path contains '/assets/js/posts/'" %}
+
+  {% for filename in page.custom_css %}
+    {% assign path = filename | prepend: '/assets/css/posts/' %}
+    {% assign asset = post_css | where: 'path', path | first %}
+    {% if asset and asset.extname == '.css' %}
+      <link rel="stylesheet" href="{{ asset.path | relative_url | escape }}">
+    {% endif %}
+  {% endfor %}
+
+  {% for filename in page.custom_js %}
+    {% assign path = filename | prepend: '/assets/js/posts/' %}
+    {% assign asset = post_js | where: 'path', path | first %}
+    {% if asset and asset.extname == '.js' %}
+      <script defer src="{{ asset.path | relative_url | escape }}"></script>
+    {% endif %}
+  {% endfor %}
+{% endif %}
